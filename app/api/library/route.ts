@@ -1,6 +1,13 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
+import type { IndexJob } from "humandelta";
 import { listDocuments, listIndexes } from "@/lib/services/humanDelta";
 import { Resource } from "@/lib/types/resource";
+
+// The REST list response includes fields the SDK class doesn't declare.
+type ListedIndex = IndexJob & {
+  created_at?: string;
+  seed_url?: string;
+};
 
 export async function GET() {
   try {
@@ -23,7 +30,7 @@ export async function GET() {
         fileSize: doc.file_size,
       })),
       // Indexed websites
-      ...indexes.map((job: { id: string; name?: string; status: string; created_at?: string; seed_url?: string }) => ({
+      ...(indexes as ListedIndex[]).map((job) => ({
         id: job.id,
         hdIndexId: job.id,
         title: job.name ?? job.seed_url ?? job.id,
@@ -64,7 +71,7 @@ function fileTypeToResourceType(fileType: string): Resource["type"] {
 }
 
 function mapIndexStatus(status: string): Resource["status"] {
-  if (status === "completed") return "indexed";
+  if (status === "completed" || status === "done") return "indexed";
   if (status === "failed" || status === "cancelled") return "failed";
   return "pending";
 }

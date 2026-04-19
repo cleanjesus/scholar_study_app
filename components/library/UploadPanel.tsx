@@ -1,17 +1,23 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { UploadCloud, FileText, Image, FileCode, File } from "lucide-react";
+import {
+  UploadCloud,
+  FileText,
+  Image as ImageIcon,
+  FileCode,
+  File,
+} from "lucide-react";
 
 const ACCEPTED = ".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv";
 const MAX_MB = 10;
 
 const FILE_ICONS: Record<string, React.ElementType> = {
   pdf: FileText,
-  png: Image,
-  jpg: Image,
-  jpeg: Image,
-  webp: Image,
+  png: ImageIcon,
+  jpg: ImageIcon,
+  jpeg: ImageIcon,
+  webp: ImageIcon,
   md: FileCode,
   txt: FileCode,
   csv: FileText,

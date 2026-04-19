@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   FileText,
-  Image,
+  Image as ImageIcon,
   FileCode,
   Globe,
   File,
@@ -14,7 +14,7 @@ import { Resource } from "@/lib/types/resource";
 
 const TYPE_ICONS: Record<string, React.ElementType> = {
   pdf: FileText,
-  image: Image,
+  image: ImageIcon,
   note: FileCode,
   website: Globe,
   slide: FileText,

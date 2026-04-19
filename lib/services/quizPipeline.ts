@@ -1,7 +1,13 @@
-import { searchKnowledgeBase, saveAgentMemory } from "@/lib/services/humanDelta";
+import {
+  searchKnowledgeBase,
+  saveAgentMemory,
+  readAgentMemory,
+} from "@/lib/services/humanDelta";
 import { generateJSON } from "@/lib/services/gemini";
 import { buildQuizPrompt } from "@/lib/prompts/quizPrompt";
 import { QuizItem, QuizSession, Difficulty, QuizType } from "@/lib/types/quiz";
+
+const QUIZ_HISTORY_PATH = "/agent/quiz-history.md";
 
 interface QuizOptions {
   topic: string;
@@ -29,12 +35,23 @@ export async function runQuizPipeline(opts: QuizOptions): Promise<QuizSession> {
   };
 
   try {
-    const existing = ""; // could read existing history here
-    const entry = `\n## ${session.generatedAt} — ${topic} (${difficulty})\n${items.length} questions generated.\n`;
-    await saveAgentMemory("/agent/quiz-history.md", existing + entry);
+    const existing = await readExistingHistory();
+    const header = existing ? "" : "# Quiz History\n";
+    const entry = `\n## ${session.generatedAt} — ${topic} (${difficulty})\n${items.length} ${type} questions generated.\n`;
+    await saveAgentMemory(QUIZ_HISTORY_PATH, header + existing + entry);
   } catch {
     // Non-fatal — agent memory is a bonus feature
   }
 
   return session;
+}
+
+async function readExistingHistory(): Promise<string> {
+  try {
+    const current = await readAgentMemory(QUIZ_HISTORY_PATH);
+    return typeof current === "string" ? current : "";
+  } catch {
+    // File doesn't exist yet — that's fine, start fresh.
+    return "";
+  }
 }

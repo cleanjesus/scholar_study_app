@@ -1,65 +1,93 @@
-import Image from "next/image";
+import Link from "next/link";
+import { BookOpen, MessageSquare, Eye, HelpCircle, ArrowRight, Zap } from "lucide-react";
 
-export default function Home() {
+const FEATURES = [
+  {
+    href: "/library",
+    icon: BookOpen,
+    color: "from-indigo-500 to-indigo-600",
+    title: "Study Materials Library",
+    desc: "Upload PDFs, images, slides, and course sites. Human Delta indexes everything into a searchable knowledge base.",
+  },
+  {
+    href: "/study",
+    icon: MessageSquare,
+    color: "from-violet-500 to-violet-600",
+    title: "Grounded Study Chat",
+    desc: "Ask questions and get answers backed by your actual materials — with source citations, not hallucinations.",
+  },
+  {
+    href: "/explain",
+    icon: Eye,
+    color: "from-purple-500 to-fuchsia-600",
+    title: "Explain Visuals",
+    desc: "Upload a diagram or screenshot and get a grounded explanation that connects it to your course materials.",
+  },
+  {
+    href: "/quiz",
+    icon: HelpCircle,
+    color: "from-pink-500 to-rose-600",
+    title: "Quiz Generator",
+    desc: "Generate multiple-choice or short-answer questions from any topic in your uploaded materials.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen px-6 py-16 max-w-5xl mx-auto animate-fade-up">
+      {/* Hero */}
+      <div className="text-center mb-20">
+        <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-4 py-1.5 text-indigo-400 text-sm font-medium mb-6">
+          <Zap className="w-3.5 h-3.5" />
+          Human Delta + Gemini
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
+          Study smarter with{" "}
+          <span className="gradient-text">your own materials</span>
+        </h1>
+        <p className="text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+          ScholarLens turns your PDFs, slides, screenshots, and course websites into
+          an AI-powered knowledge base. Get grounded answers, visual explanations,
+          and practice quizzes — all from content you actually study.
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link
+            href="/library"
+            className="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-6 py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-indigo-500/25"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Add Study Materials
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/study"
+            className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-6 py-3 rounded-xl border border-slate-700 transition-all"
           >
-            Documentation
-          </a>
+            Start Studying
+          </Link>
         </div>
-      </main>
+      </div>
+
+      {/* Feature cards */}
+      <div className="grid md:grid-cols-2 gap-5">
+        {FEATURES.map(({ href, icon: Icon, color, title, desc }) => (
+          <Link
+            key={href}
+            href={href}
+            className="group glass rounded-2xl p-6 hover:border-indigo-500/30 transition-all hover:shadow-xl hover:shadow-indigo-500/5"
+          >
+            <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${color} mb-4`}>
+              <Icon className="w-5 h-5 text-white" />
+            </div>
+            <h2 className="text-lg font-semibold mb-2 group-hover:text-indigo-300 transition-colors">
+              {title}
+            </h2>
+            <p className="text-slate-400 text-sm leading-relaxed">{desc}</p>
+            <div className="mt-4 flex items-center gap-1 text-indigo-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+              Open <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
